@@ -1,0 +1,21 @@
+<!-- Spinner أثناء التحميل -->
+<div *ngIf="loading" class="loading-container" role="status" aria-live="polite">
+  <div class="spinner" aria-hidden="true"></div>
+  <p class="loading-text">Loading contacts...</p>
+  <p class="loading-subtext">Please wait while we fetch your data.</p>
+</div>
+
+<!-- قائمة الـ Contacts -->
+<ul *ngIf="!loading && contacts.length" class="contact-list">
+  <li *ngFor="let contact of contacts" class="contact-card" tabindex="0">
+    <p class="name">{{ contact.name }}</p>
+    <p class="info-row"><strong>Email:</strong> <a href="mailto:{{ contact.email }}">{{ contact.email }}</a></p>
+    <p class="info-row"><strong>Phone:</strong> <a href="tel:{{ contact.phone }}">{{ contact.phone }}</a></p>
+  </li>
+</ul>
+
+<!-- رسالة عند عدم وجود بيانات -->
+<div *ngIf="!loading && !contacts.length" class="loading-container">
+  <p class="loading-text">No contacts found.</p>
+  <p class="loading-subtext">Try adding some contacts to get started.</p>
+</div>
